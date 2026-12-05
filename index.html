@@ -1,0 +1,437 @@
+\<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AutoZone automotive parts and accessories">
+  <title>AutoZone | Auto Parts & Accessories</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="#home">🚗 AutoZone</a>
+
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#products">Categories</a>
+    <a href="#featured-products">Products</a>
+    <a href="#vehicle-finder">Find My Parts</a>
+    <a href="#deals">Offers</a>
+    <a href="#wishlist-section">Wishlist</a>
+    <a href="#my-account">My Account</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="account-btn" onclick="openAuth()">Login / Register</button>
+    <a class="cart-link" href="#shopping-cart">🛒 Cart <span id="cart-count">0</span></a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="eyebrow">YOUR TRUSTED AUTO PARTS STORE</span>
+      <h1>Find the Right Parts for Your Car</h1>
+      <p>Discover quality automotive parts and accessories at affordable prices. Everything your vehicle needs, all in one place.</p>
+      <a class="primary-link" href="#featured-products">Shop Now</a>
+    </div>
+  </section>
+
+  <section class="section categories" id="products">
+    <div class="section-heading">
+      <h2>Shop by Category</h2>
+      <p>Explore our range of automotive products.</p>
+    </div>
+
+    <div class="category-grid">
+      <article class="category-card">
+        <div class="category-icon">⚙️</div>
+        <h3>Engine Parts</h3>
+        <p>Reliable components for better engine performance.</p>
+        <button onclick="filterCategory('Engine Parts')">Explore</button>
+      </article>
+
+      <article class="category-card">
+        <div class="category-icon">🛞</div>
+        <h3>Brakes &amp; Tires</h3>
+        <p>Quality products for safer driving.</p>
+        <button onclick="filterCategory('Brakes & Tires')">Explore</button>
+      </article>
+
+      <article class="category-card">
+        <div class="category-icon">💡</div>
+        <h3>Lighting &amp; Electrical</h3>
+        <p>Electrical components and lighting solutions.</p>
+        <button onclick="filterCategory('Lighting & Electrical')">Explore</button>
+      </article>
+
+      <article class="category-card">
+        <div class="category-icon">🚘</div>
+        <h3>Accessories</h3>
+        <p>Useful accessories to upgrade your vehicle.</p>
+        <button onclick="filterCategory('Accessories')">Explore</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="section vehicle-finder" id="vehicle-finder">
+    <div class="section-heading">
+      <h2>Find Parts for Your Vehicle</h2>
+      <p>Select your vehicle to explore matching sample products.</p>
+    </div>
+
+    <div class="vehicle-form">
+      <select id="carBrand" onchange="updateModels()">
+        <option value="">Select Brand</option>
+        <option>Maruti Suzuki</option>
+        <option>Hyundai</option>
+        <option>Tata</option>
+        <option>Honda</option>
+        <option>Toyota</option>
+      </select>
+
+      <select id="carModel" disabled>
+        <option value="">Select Brand First</option>
+      </select>
+
+      <select id="carYear">
+        <option value="">Select Year</option>
+        <option>2026</option>
+        <option>2025</option>
+        <option>2024</option>
+        <option>2023</option>
+      </select>
+
+      <button onclick="findMyVehicle()">Find Parts</button>
+    </div>
+
+    <p id="vehicle-result" class="feedback"></p>
+  </section>
+
+  <section class="section products-section" id="featured-products">
+    <div class="section-heading">
+      <h2>Featured Products</h2>
+      <p>Explore our popular automotive products.</p>
+    </div>
+
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="Search auto parts" aria-label="Search auto parts">
+
+      <select id="category-filter" aria-label="Filter by category">
+        <option value="">All Categories</option>
+        <option>Engine Parts</option>
+        <option>Brakes &amp; Tires</option>
+        <option>Lighting &amp; Electrical</option>
+        <option>Accessories</option>
+      </select>
+
+      <select id="brand-filter" aria-label="Filter by brand">
+        <option value="">All Brands</option>
+        <option>Maruti Suzuki</option>
+        <option>Hyundai</option>
+        <option>Tata</option>
+        <option>Honda</option>
+        <option>Toyota</option>
+      </select>
+
+      <input type="number" id="min-price" min="0" placeholder="Min Price (₹)" aria-label="Minimum price">
+      <input type="number" id="max-price" min="0" placeholder="Max Price (₹)" aria-label="Maximum price">
+
+      <button onclick="searchProducts()">Search</button>
+      <button class="secondary-btn" onclick="resetProducts()">Reset</button>
+    </div>
+
+    <div class="product-grid" id="product-list"></div>
+    <p id="no-results" class="empty-message">No products found.</p>
+  </section>
+
+  <section class="section deals" id="deals">
+    <div class="section-heading">
+      <h2>Special Deals</h2>
+      <p>Explore our latest offers and discounts.</p>
+    </div>
+
+    <div class="deal-grid">
+      <article class="deal-card">
+        <span>🔧</span>
+        <h3>Engine Care Offer</h3>
+        <p>Save on selected engine components.</p>
+        <strong>20% OFF</strong>
+        <button onclick="showOffer('engine')">View Offer</button>
+      </article>
+
+      <article class="deal-card">
+        <span>🛞</span>
+        <h3>Tyre Special</h3>
+        <p>Find quality tyres for your vehicle.</p>
+        <strong>15% OFF</strong>
+        <button onclick="showOffer('tyre')">View Offer</button>
+      </article>
+
+      <article class="deal-card">
+        <span>💡</span>
+        <h3>Lighting Deals</h3>
+        <p>Upgrade your vehicle lighting.</p>
+        <strong>10% OFF</strong>
+        <button onclick="showOffer('lighting')">View Offer</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="section shopping-cart" id="shopping-cart">
+    <div class="section-heading">
+      <h2>Your Shopping Cart</h2>
+      <p>Review your selected automotive products.</p>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <p>Total Items: <span id="total-items">0</span></p>
+      <h3>Total Amount: ₹<span id="cart-total">0</span></h3>
+      <button onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </section>
+
+  <section class="section checkout-section" id="checkout-section">
+    <div class="section-heading">
+      <h2>Secure Checkout</h2>
+      <p>Complete your details to place your order.</p>
+    </div>
+
+    <div class="checkout-container">
+      <form id="checkout-form" onsubmit="placeOrder(event)">
+
+        <div class="checkout-box">
+          <h3>1. Customer Information</h3>
+
+          <label for="customer-name">Full Name</label>
+          <input type="text" id="customer-name" required>
+
+          <label for="customer-email">Email Address</label>
+          <input type="email" id="customer-email" required>
+
+          <label for="customer-phone">Phone Number</label>
+          <input type="tel" id="customer-phone" pattern="[0-9]{10}" maxlength="10" required>
+        </div>
+
+        <div class="checkout-box">
+          <h3>2. Shipping Address</h3>
+
+          <label for="customer-address">House / Street Address</label>
+          <textarea id="customer-address" required></textarea>
+
+          <label for="customer-city">City</label>
+          <input type="text" id="customer-city" required>
+
+          <label for="customer-state">State</label>
+          <input type="text" id="customer-state" required>
+
+          <label for="customer-pin">PIN Code</label>
+          <input type="text" id="customer-pin" pattern="[0-9]{6}" maxlength="6" required>
+        </div>
+
+        <div class="checkout-box">
+          <h3>3. Payment Method</h3>
+
+          <label class="payment-option">
+            <input type="radio" name="payment" value="Cash on Delivery" required>
+            Cash on Delivery
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="payment" value="UPI">
+            UPI Payment (Demo)
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="payment" value="Credit / Debit Card">
+            Credit / Debit Card (Demo)
+          </label>
+        </div>
+
+        <button type="submit" class="place-order-btn">Place Order</button>
+      </form>
+
+      <aside class="checkout-box order-summary-box">
+        <h3>4. Order Summary</h3>
+        <div id="checkout-items"></div>
+
+        <div class="checkout-total">
+          <p>Total Items: <span id="checkout-item-count">0</span></p>
+          <h3>Total Amount: ₹<span id="checkout-total">0</span></h3>
+        </div>
+      </aside>
+    </div>
+
+    <div id="order-success"></div>
+  </section>
+
+  <section class="section wishlist-section" id="wishlist-section">
+    <div class="section-heading">
+      <h2>Your Wishlist</h2>
+      <p>Products you have saved for later.</p>
+    </div>
+    <div class="product-grid" id="wishlist-items"></div>
+  </section>
+
+  <section class="section account-section" id="my-account">
+    <div class="section-heading">
+      <h2>My Account</h2>
+      <p>Manage your profile, vehicles and orders.</p>
+    </div>
+
+    <div class="account-grid">
+      <article class="account-card">
+        <h3>My Profile</h3>
+        <p><strong>Name:</strong> <span id="profile-name">Please login</span></p>
+        <p><strong>Email:</strong> <span id="profile-email">-</span></p>
+      </article>
+
+      <article class="account-card">
+        <h3>Save Your Vehicle</h3>
+
+        <label for="saved-car-brand">Brand</label>
+        <input id="saved-car-brand" placeholder="e.g. Hyundai">
+
+        <label for="saved-car-model">Model</label>
+        <input id="saved-car-model" placeholder="e.g. i20">
+
+        <label for="saved-car-year">Year</label>
+        <input id="saved-car-year" type="number" placeholder="e.g. 2025">
+
+        <button onclick="saveVehicle()">Save Vehicle</button>
+        <div id="saved-vehicles"></div>
+      </article>
+
+      <article class="account-card">
+        <h3>Order History</h3>
+        <div id="order-history"></div>
+      </article>
+
+      <article class="account-card">
+        <h3>Track an Order</h3>
+        <label for="tracking-order-id">Order ID</label>
+        <input id="tracking-order-id" placeholder="Enter your order ID">
+        <button onclick="trackOrder()">Track Order</button>
+        <div id="tracking-result"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section why-us">
+    <div class="section-heading">
+      <h2>Why Choose AutoZone?</h2>
+    </div>
+
+    <div class="feature-grid">
+      <article>🚚
+        <h3>Fast Delivery</h3>
+        <p>Convenient delivery for your orders.</p>
+      </article>
+
+      <article>🛡️
+        <h3>Quality Products</h3>
+        <p>Explore carefully selected automotive products.</p>
+      </article>
+
+      <article>💬
+        <h3>Customer Support</h3>
+        <p>We are here to help with your shopping needs.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="section-heading">
+      <h2>About AutoZone</h2>
+    </div>
+    <p>AutoZone is an automotive shopping website concept designed to make finding vehicle parts easier and more convenient.</p>
+    <p>Our goal is to provide a simple shopping experience where customers can explore products, search by category and find sample parts based on their vehicle selection.</p>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="section-heading">
+      <h2>Contact Us</h2>
+      <p>Have questions? Get in touch with us.</p>
+    </div>
+
+    <div class="contact-card">
+      <p>Email: support@autozone-services.com</p>
+      <p>Phone: +91 98765 43210</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 AutoZone. All Rights Reserved.</p>
+  <p>Automotive Parts &amp; Accessories</p>
+</footer>
+
+<!-- PRODUCT DETAILS MODAL -->
+<div class="modal" id="product-modal">
+  <div class="modal-content product-modal-content">
+    <button class="modal-close close-product" onclick="closeProductDetails()" aria-label="Close">×</button>
+    <div id="product-details"></div>
+  </div>
+</div>
+
+<!-- OFFER MODAL -->
+<div class="modal" id="offer-modal">
+  <div class="modal-content offer-content">
+    <button class="modal-close close-offer" onclick="closeOffer()" aria-label="Close">×</button>
+    <div id="offer-details"></div>
+  </div>
+</div>
+
+<!-- LOGIN / REGISTER MODAL -->
+<div class="modal" id="auth-modal">
+  <div class="modal-content auth-container">
+    <button class="modal-close close-auth" onclick="closeAuth()" aria-label="Close">×</button>
+
+    <h2 id="auth-title">Welcome to AutoZone</h2>
+    <p id="auth-subtitle">Login to continue shopping.</p>
+
+    <form id="login-form" onsubmit="loginUser(event)">
+      <label for="login-email">Email Address</label>
+      <input type="email" id="login-email" placeholder="Enter your email" required>
+
+      <label for="login-password">Password</label>
+      <input type="password" id="login-password" placeholder="Enter your password" required>
+
+      <button type="submit">Login</button>
+
+      <p>Don't have an account? <a href="#" onclick="showRegister(event)">Register here</a></p>
+    </form>
+
+    <form id="register-form" onsubmit="registerUser(event)" style="display:none">
+      <label for="register-name">Full Name</label>
+      <input type="text" id="register-name" placeholder="Enter your full name" required>
+
+      <label for="register-email">Email Address</label>
+      <input type="email" id="register-email" placeholder="Enter your email" required>
+
+      <label for="register-password">Password</label>
+      <input type="password" id="register-password" placeholder="Create a password" minlength="6" required>
+
+      <label for="register-confirm-password">Confirm Password</label>
+      <input type="password" id="register-confirm-password" placeholder="Confirm your password" minlength="6" required>
+
+      <button type="submit">Create Account</button>
+
+      <p>Already have an account? <a href="#" onclick="showLogin(event)">Login here</a></p>
+    </form>
+
+    <div id="auth-message"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
